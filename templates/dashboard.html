@@ -1,0 +1,229 @@
+{% extends "Base.html" %}
+{% load static %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block css %}
+{{ block.super }}
+
+<style>
+.sidebar {
+    min-height: 100vh;
+    background: #1e293b;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    color: #ffd700;
+}
+
+.card-box {
+    border-radius: 12px;
+}
+
+
+
+/* Hover Effect */
+.product-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+</style>
+
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- 🔹 Sidebar -->
+    <div class="col-md-2 sidebar p-3 text-white">
+        {% if data %}
+        <h4>welcome {{data.name}}</h4>
+        {% else %}
+        <h4 class="text-center mb-4">Admin </h4>
+        {% endif %}
+
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="{% url "dashboard" %}" class="nav-link">Dashboard</a></li>
+        <li class="nav-item mb-2"><a href="{% url "product" %}" class="nav-link">Products</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Orders</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Users</a></li>
+        <li class="nav-item mb-2"><a href="{% url "add_product" %}" class="nav-link">Add product</a></li>
+
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+
+      </ul>
+    </div>
+
+    <!-- 🔹 Main Content -->
+    <div class="col-md-10 p-4">
+
+      
+      <!-- Add Product Form -->
+       {% if products %}
+       
+       <div class="card shadow-sm p-4 mt-4">
+            <h4>Add Product</h4>
+
+            <form method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+              
+              <input type="text" name="name" class="form-control mb-3" placeholder="Product Name">
+              <input type="text" name="price" class="form-control mb-3" placeholder="Price">
+              <input type="text" name="category" class="form-control mb-3" placeholder="Category">
+              <input type="text" name="brand" class="form-control mb-3" placeholder="Brand Name">
+              <input type="text" name="stock" class="form-control mb-3" placeholder="Stock Quantity">
+
+              <input type="file" name="image" class="form-control mb-3">
+
+              <textarea name="description" class="form-control mb-3" placeholder="Product Description"></textarea>
+
+                <select name="status" class="form-control mb-3">
+                <option value="">Select Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary w-100">Add Product</button>
+              </form>
+            </div>
+
+            {% comment %} product start from here 
+              {% endcomment %}
+            {% elif all_product %}
+           
+
+<div class="container mt-4">
+  <div class="row">
+
+    {% for product in all_product %}
+
+    <div class="col-12 col-sm-6 col-md-4 mb-4">
+      <div class="card product-card h-100">
+
+        <!-- Image -->
+        <img src="{{ product.product_img.url }}" class="card-img-top product-img">
+
+        <!-- Body -->
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ product.product_name }}</h5>
+
+          <p class="mb-1"><strong>₹{{ product.price }}</strong></p>
+          <p class="text-muted small mb-1">{{ product.category }} | {{ product.brand }}</p>
+
+          <p class="small mb-1">
+            Stock: <strong>{{ product.stock }}</strong>
+          </p>
+
+          {% if product.status == 'active' %}
+            <span class="badge bg-success">Active</span>
+          {% else %}
+            <span class="badge bg-danger">Inactive</span>
+          {% endif %}
+
+          <p class="text-muted small mt-2">{{ product.description|truncatewords:10 }}</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer bg-white border-0">
+          <button class="btn btn-primary w-100">View Product</button>
+        </div>
+
+      </div>
+    </div>
+
+    {% endfor %}
+
+  </div>
+</div>
+                
+          
+                
+        
+       {% else %}
+       
+       
+       <!-- Header -->
+       <div class="d-flex justify-content-between mb-4">
+         <h2>Dashboard</h2>
+         
+       </div>
+   
+       <!-- Cards -->
+       <div class="row g-3 mb-4">
+   
+         <div class="col-md-3">
+           <div class="card shadow-sm card-box text-center p-3">
+             <h5>Users</h5>
+             <h3>1200</h3>
+           </div>
+         </div>
+   
+         <div class="col-md-3">
+           <div class="card shadow-sm card-box text-center p-3">
+             <h5>Orders</h5>
+             <h3>320</h3>
+           </div>
+         </div>
+   
+         <div class="col-md-3">
+           <div class="card shadow-sm card-box text-center p-3">
+             <h5>Products</h5>
+             <h3>85</h3>
+           </div>
+         </div>
+   
+         <div class="col-md-3">
+           <div class="card shadow-sm card-box text-center p-3">
+             <h5>Revenue</h5>
+             <h3>₹50000</h3>
+           </div>
+         </div>
+   
+       </div>
+   
+       <!-- Table -->
+       <div class="card shadow-sm p-3">
+         <h5 class="mb-3">Recent Orders</h5>
+   
+         <table class="table table-bordered">
+           <thead class="table-dark">
+             <tr>
+               <th>ID</th>
+               <th>Name</th>
+               <th>Amount</th>
+             </tr>
+           </thead>
+   
+           <tbody>
+             <tr><td>1</td><td>Rahul</td><td>₹500</td></tr>
+             <tr><td>2</td><td>Amit</td><td>₹1200</td></tr>
+           </tbody>
+         </table>
+       </div>
+       {% endif %}
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

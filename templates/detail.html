@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+details page
+{% endblock title %}
+{% block css %}
+
+{% endblock css %}
+
+{% block content %}
+
+
+<div class="container mt-5">
+
+  <div class="row">
+
+    <!-- LEFT SIDE (Product Card) -->
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0">
+
+        <img src="{{ product.product_img.url }}" 
+             class="card-img-top" 
+             style="height:300px; object-fit:cover;">
+
+        <div class="card-body">
+          <h3 class="fw-bold">{{ product.product_name }}</h3>
+
+          <h4 class="text-success">
+            <input class="text-success" type="number" name="amount" value='{{ product.price |default:"0" }}' readonly> </h4>
+            ₹
+            
+            <p class="text-muted">
+            {{ product.category }} | {{ product.brand }}
+          </p>
+
+          <p>
+            <strong>Stock:</strong> {{ product.stock }}
+          </p>
+
+          <p>{{ product.description }}</p>
+
+          {% if product.status == 'active' %}
+            <span class="badge bg-success">Available</span>
+          {% else %}
+            <span class="badge bg-danger">Out of Stock</span>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- RIGHT SIDE (BUY FORM) -->
+   <div class="col-md-6">
+
+  <div class="card shadow-lg p-4 border-0">
+
+    <h4 class="mb-3">🛒 Buy Now</h4>
+
+  <form method="POST" action="{% url 'payment' %}">
+  {% csrf_token %}
+
+  <input type="text" name="name" placeholder="Enter your name" class="form-control mb-3" required>
+
+  <input type="email" name="email" placeholder="Enter your email" class="form-control mb-3" required>
+
+  <input type="text" name="contact" placeholder="Enter your contact" class="form-control mb-3" required>
+
+  <textarea name="address" placeholder="Enter your address" class="form-control mb-3" required></textarea>
+
+  <input type="text" name="city" placeholder="City" class="form-control mb-3" required>
+
+  <input type="text" name="pincode" placeholder="Pincode" class="form-control mb-3" required>
+
+  <input type="number" name="quantity" class="form-control mb-3" min="1" value="1" required>
+
+  <select name="payment" class="form-control mb-3">
+    <option value="online">Online Payment</option>
+  </select>
+
+  <input type="hidden" name="amount" value="{{ product.price }}">
+
+  <button type="submit" class="btn btn-success w-100">
+    Pay
+  </button>
+</form>
+    {% if payment %}
+    <form action="{% url 'paymentstatus' %}" method='post'>
+                    {% csrf_token %}
+                    <script
+                        src="https://checkout.razorpay.com/v1/checkout.js"
+                        data-key="rzp_test_pr99iascS1WRtU"
+                        data-amount="{{ payment.amount }}"
+                        data-currency="{{ payment.currency }}"
+                        data-order_id="{{ payment.id }}"
+                        data-buttontext="Pay with Razorpay"
+                        data-name="sid collection"
+                        data-description="Thanku for visiting My Site"
+                        data-image="https://example.com/your_logo.jpg"
+                        data-prefill.name="sumit rajak"
+                        data-prefill.email="sumitrajaksumitrajak793@gmail.com"
+                        data-theme.color="#2520adff"
+                    ></script>
+                    <input type="hidden" name="hidden">
+
+                </form>
+    
+    {% else %}
+    {% endif %}
+
+  </div>
+
+</div>
+
+</div>
+{% endblock content %}
+
+{% block js %}
+
+{% endblock js %}
+
+
+

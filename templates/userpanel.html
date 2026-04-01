@@ -1,0 +1,158 @@
+{% extends "Base.html" %}
+{% load static %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block css %}
+{{ block.super }}
+
+<style>
+.sidebar {
+    min-height: 100vh;
+    background: #1e293b;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    color: #ffd700;
+}
+
+.card-box {
+    border-radius: 12px;
+}
+
+
+
+/* Hover Effect */
+.product-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+</style>
+
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- 🔹 Sidebar -->
+    <div class="col-md-2 sidebar p-3 text-white">
+        {% if data %}
+        <h4>welcome {{data.name}}</h4>
+        {% else %}
+        <h4 class="text-center mb-4">user </h4>
+        {% endif %}
+
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="{% url "userpanel" %}" class="nav-link">Dashboard</a></li>
+        <li class="nav-item mb-2"><a href="{% url "user_card" %}" class="nav-link">card</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Orders</a></li>
+       
+
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+
+      </ul>
+    </div>
+
+    <!-- 🔹 Main Content -->
+    <div class="col-md-10 p-4">
+        <div class="row">
+<div class="row">
+{% if data_product %}
+
+<!-- 💳 Payment Box -->
+<div class="d-flex justify-content-end mb-4">
+    <div class="p-3 shadow rounded" style="width: 250px;">
+        
+        <form action="{% url 'payment' %}" method="post">
+            {% csrf_token %}
+
+            <p class="fw-bold mb-2">Total Amount</p>
+
+            <input type="number" name="amount" value='{{ price|default:"0" }}' readonly> 
+
+            <button type="submit" class="btn btn-primary w-100">Pay</button>
+        </form>
+
+        {% if payment %}
+        <form action="{% url 'paymentstatus' %}" method="post">
+            {% csrf_token %}
+
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="rzp_test_pr99iascS1WRtU"
+                data-amount="{{ payment.amount }}"
+                data-currency="{{ payment.currency }}"
+                data-order_id="{{ payment.id }}"
+                data-buttontext="Pay with Razorpay"
+                data-name="Sid Collection"
+                data-description="Thank you for visiting"
+                data-prefill.name="{{ data.name }}"
+                data-prefill.email="{{ data.email }}"
+                data-theme.color="#2520ad"
+            ></script>
+
+            <input type="hidden" name="hidden">
+        </form>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- 🛒 Products -->
+{% for product in data_product %}
+<div class="col-md-4 mb-4">
+
+    <div class="card product-card shadow">
+
+        <img src="{{ product.product_img.url }}" 
+             class="card-img-top product-img" 
+             alt="Product Image">
+
+        <div class="card-body text-center">
+            <h5>{{ product.product_name }}</h5>
+
+            <p class="text-muted">Category: {{ product.category }}</p>
+            <p class="text-muted">Brand: {{ product.brand }}</p>
+
+            <h6 class="text-success">₹{{ product.price }}</h6>
+
+            <button class="btn btn-primary w-100">
+                Buy Now
+            </button>
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+{% else %}
+<h3>No Products Found</h3>
+{% endif %}
+</div>
+</div>
+     
+
+  </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,289 @@
+{% extends "Base.html" %}
+{% load static %}
+
+{% block title %}
+SidCart
+{% endblock title %}
+
+{% block css %}
+{{ block.super }}
+<style>
+.carousel-item {
+    height: 450px; /* medium height */
+}
+
+.carousel-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Overlay */
+.carousel-caption {
+    bottom: 20%;
+    text-align: left;
+}
+
+.carousel-caption h2 {
+    font-weight: bold;
+}
+
+.carousel-caption p {
+    font-size: 18px;
+}
+
+.btn-shop {
+    background: #ff6a00;
+    color: #fff;
+    border-radius: 30px;
+    padding: 10px 25px;
+}
+
+.btn-shop:hover {
+    background: #e65c00;
+}
+
+
+{% comment %} product card / {% endcomment %}
+
+.product-card {
+    transition: 0.3s;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+    font-size: 14px;
+}
+
+.discount {
+    color: red;
+    font-size: 14px;
+}
+
+</style>
+
+{% endblock css %}
+
+
+{% block content %}
+ {% comment %} crucel start form here {% endcomment %}
+<div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img src="https://rukminim1.flixcart.com/image/1366/1366/xif0q/mobile/b/n/k/-original-imahhngjaj95jctk.jpeg?q=90">
+
+      <div class="carousel-caption">
+        <h2>Latest Smartphones</h2>
+        <p>Up to 40% Off on Top Brands</p>
+        <a href="#" class="btn btn-shop">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="https://rukminim1.flixcart.com/image/1366/1366/xif0q/air-conditioner-new/m/g/q/-original-imahha5fzuzrbcrj.jpeg?q=90">
+
+      <div class="carousel-caption">
+        <h2>Cool Your Summer</h2>
+        <p>Best Deals on AC & Appliances</p>
+        <a href="#" class="btn btn-shop">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img src="https://rukminim1.flixcart.com/image/1366/1366/xif0q/air-conditioner-new/s/6/3/-original-imahhf83fc6ccvpc.jpeg?q=90">
+
+      <div class="carousel-caption">
+        <h2>Smart Living</h2>
+        <p>Upgrade Your Home Today</p>
+        <a href="#" class="btn btn-shop">Shop Now</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" data-bs-target="#demo" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" data-bs-target="#demo" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+
+
+<div class="container my-5">
+
+  <h2 class="mb-4">🔥 Trending Products</h2>
+
+  <div class="row g-4">
+
+   <div class="container my-5">
+
+  <div class="row g-4">
+
+    <!-- Product 1 -->
+    <div class="col-md-3">
+      <div class="card product-card shadow-sm">
+        <img src="https://rukminim1.flixcart.com/image/312/312/xif0q/mobile/b/n/k/-original-imahhngjaj95jctk.jpeg?q=70"
+             class="card-img-top product-img">
+        <div class="card-body">
+          <h6>Smartphone</h6>
+          <div>
+            <span class="price">₹15,000</span>
+            <span class="old-price">₹20,000</span>
+            <span class="discount">(25% off)</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-2">Add to Cart</button>
+          <button class="btn btn-success w-100 mt-2">Buy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-md-3">
+      <div class="card product-card shadow-sm">
+        <img src="https://rukminim1.flixcart.com/image/312/312/xif0q/air-conditioner-new/m/g/q/-original-imahha5fzuzrbcrj.jpeg?q=70"
+             class="card-img-top product-img">
+        <div class="card-body">
+          <h6>Air Conditioner</h6>
+          <div>
+            <span class="price">₹30,000</span>
+            <span class="old-price">₹40,000</span>
+            <span class="discount">(25% off)</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-2">Add to Cart</button>
+          <button class="btn btn-success w-100 mt-2">Buy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-md-3">
+      <div class="card product-card shadow-sm">
+        <img src="https://rukminim1.flixcart.com/image/312/312/xif0q/mobile/b/n/k/-original-imahhngjaj95jctk.jpeg?q=70"
+             class="card-img-top product-img">
+        <div class="card-body">
+          <h6>Smartphone</h6>
+          <div>
+            <span class="price">₹15,000</span>
+            <span class="old-price">₹20,000</span>
+            <span class="discount">(25% off)</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-2">Add to Cart</button>
+          <button class="btn btn-success w-100 mt-2">Buy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-md-3">
+      <div class="card product-card shadow-sm">
+        <img src="https://rukminim1.flixcart.com/image/312/312/xif0q/air-conditioner-new/m/g/q/-original-imahha5fzuzrbcrj.jpeg?q=70"
+             class="card-img-top product-img">
+        <div class="card-body">
+          <h6>Air Conditioner</h6>
+          <div>
+            <span class="price">₹30,000</span>
+            <span class="old-price">₹40,000</span>
+            <span class="discount">(25% off)</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-2">Add to Cart</button>
+          <button class="btn btn-success w-100 mt-2">Buy</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% if all_product %}
+
+<div class="container mt-4">
+  <div class="row">
+
+    {% for product in all_product %}
+
+    <div class="col-12 col-sm-6 col-md-4 mb-4">
+      <div class="card product-card h-100">
+
+        <!-- Image -->
+        <img src="{{ product.product_img.url }}" class="card-img-top product-img">
+        
+        <!-- Body -->
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ product.product_name }}</h5>
+          
+          <p class="mb-1"><strong>₹{{ product.price }}</strong></p>
+          <p class="text-muted small mb-1">{{ product.category }} | {{ product.brand }}</p>
+          
+          <p class="small mb-1">
+            Stock: <strong>{{ product.stock }}</strong>
+          </p>
+
+          {% if product.status == 'active' %}
+            <span class="badge bg-success">Active</span>
+          {% else %}
+            <span class="badge bg-danger">Inactive</span>
+            {% endif %}
+            
+            <p class="text-muted small mt-2">{{ product.description|truncatewords:10 }}</p>
+          </div>
+          
+          <!-- Footer -->
+          
+          <div class="card-footer bg-white border-0">
+          <a href="{% url 'add_to_cart' product.id %}" 
+           class="btn btn-primary w-100 mt-2">
+            add to cart
+          </a>
+          <a href="{% url 'details' product.id %}" 
+            class="btn btn-success w-100 mt-2">
+            Buy
+          </a>
+        </div>
+        
+      </div>
+    </div>
+  
+    
+    {% endfor %}
+    
+  </div>
+</div>
+{% else %}
+hello
+{% endif %}
+
+{% endblock content %}

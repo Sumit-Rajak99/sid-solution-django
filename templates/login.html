@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Sidcart_Signin
+{% endblock title %}
+{% block css %}
+{{block.super}}
+{% endblock css %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center vh-100">
+        <div class="col-md-5">
+
+            <div class="card shadow-lg">
+                <div class="card-header text-center bg-primary text-white">
+                    <h4>Sign In</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Django message -->
+                    {% if msg %}
+                        {% comment %} <div class="alert alert-success">
+                            {{ msg }}
+                        </div> {% endcomment %}
+                    {% endif %}
+
+                   <form method="POST" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    {% if y %}
+        <div class="alert alert-danger">
+            {{ y }}
+        </div>
+    {% endif %}
+
+    <div class="mb-3">
+        <label>Email address</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+</form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}
+{% block js %}
+
+{% endblock js %}
+
+
+
+
+
+
+
